@@ -1,0 +1,37 @@
+apiVersion : apps/v1
+kind: Deployment
+metadata:
+  name: __SERVICENAME__-deployment
+  namespace: __NAME_SPACE__
+  labels:
+    app: __SERVICENAME__
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: __SERVICENAME__
+  template:
+    metadata:
+      labels:
+        app: __SERVICENAME__
+    spec:
+      containers:
+        - name: __SERVICENAME__
+          image: __ECRENDPOINT__/__SOURCEIMAGENAME__:__IMAGETAG__
+          ports:
+            - name: app-port
+              containerPort: 9001
+              protocol: TCP
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "__ENVIRONMENT__"
+          imagePullPolicy: Always
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+      imagePullSecrets:
+        - name: __imagePullSecret__
